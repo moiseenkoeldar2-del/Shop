@@ -1,0 +1,68 @@
+// =====================
+// My Shop - Script.js
+// Часть 1
+// =====================
+
+const products = [
+    {id:1,name:"Coca-Cola 2 л",price:60,category:"Напитки"},
+    {id:2,name:"Sprite 2 л",price:50,category:"Напитки"},
+    {id:3,name:"Mirinda 2 л",price:30,category:"Напитки"},
+    {id:4,name:"Coca-Cola банка",price:30,category:"Напитки"},
+    {id:5,name:"Pepsi банка",price:30,category:"Напитки"},
+    {id:6,name:"Fanta банка",price:30,category:"Напитки"},
+    {id:7,name:"Sprite банка",price:30,category:"Напитки"},
+    {id:8,name:"Somersby банка",price:30,category:"Напитки"},
+
+    {id:9,name:"Пластик для 3D ручки",price:500,category:"3D"},
+    {id:10,name:"3D ручка",price:1000,category:"3D"},
+
+    {id:11,name:"Игрушка-дрон",price:150,category:"Игрушки"},
+    {id:12,name:"Улитка",price:55,category:"Игрушки"},
+
+    {id:13,name:"Сумка",price:100,category:"Прочее"},
+    {id:14,name:"Клей",price:50,category:"Прочее"},
+    {id:15,name:"Камера",price:250,category:"Прочее"},
+    {id:16,name:"Золотой слиток",price:100,category:"Прочее"},
+    {id:17,name:"Декоративная купюра",price:50,category:"Прочее"},
+    {id:18,name:"Салфетки",price:100,category:"Прочее"},
+    {id:19,name:"Салфетки для уборки",price:150,category:"Прочее"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+    localStorage.setItem("cart",JSON.stringify(cart));
+}
+
+function addToCart(id){
+
+    const item = cart.find(p=>p.id===id);
+
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({
+            id:id,
+            qty:1
+        });
+    }
+
+    saveCart();
+    updateCart();
+}
+
+function totalPrice(){
+
+    let total = 0;
+
+    cart.forEach(item=>{
+
+        const product = products.find(p=>p.id===item.id);
+
+        total += product.price * item.qty;
+
+    });
+
+    return total;
+
+}
