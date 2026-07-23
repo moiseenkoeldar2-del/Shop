@@ -75,3 +75,22 @@ function removeFromCart(id){
     updateCart();
 
 }
+cartItems.innerHTML += `
+<div class="cart-item">
+
+    <h4>${product.name}</h4>
+
+    <p>${product.price} грн × ${item.qty}</p>
+
+    <button onclick="changeQty(${item.id},-1)">➖</button>
+
+    <span>${item.qty}</span>
+
+    <button onclick="changeQty(${item.id},1)">➕</button>
+
+    <button class="remove-btn" onclick="removeFromCart(${item.id})">
+        🗑️ Удалить
+    </button>
+
+</div>
+`;
