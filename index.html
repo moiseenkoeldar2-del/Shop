@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Выбор устройства -->
+    <div id="deviceSelect" class="popup">
+        <h2>Добро пожаловать!</h2>
+        <p>Выберите устройство:</p>
+
+        <button onclick="selectDevice('phone')">📱 Телефон</button>
+        <button onclick="selectDevice('pc')">💻 Компьютер</button>
+    </div>
+
+    <!-- Верхняя панель -->
+    <header>
+        <h1>🛒 My Shop</h1>
+
+        <input
+            id="search"
+            type="text"
+            placeholder="Поиск товара..."
+            oninput="searchProducts()"
+        >
+
+        <div class="categories">
+            <button>Все товары</button>
+            <button>🥤 Напитки</button>
+            <button>🍬 Сладости</button>
+            <button>🖊️ 3D</button>
+            <button>🧸 Игрушки</button>
+            <button>📦 Прочее</button>
+        </div>
+    </header>
+
+    <!-- Каталог -->
+    <main>
+        <div id="products"></div>
+    </main>
+
+    <!-- Корзина -->
+    <button id="cartButton">
+        🛒
+    </button>
+
+    <div id="cart">
+        <h2>Корзина</h2>
+
+        <div id="cartItems"></div>
+
+        <h3>
+            Итого:
+            <span id="cartTotal">0 грн</span>
+        </h3>
+
+        <input
+            id="promo"
+            placeholder="Введите промокод"
+        >
+
+        <button id="checkout">
+            ✅ Заказать
+        </button>
+    </div>
+
+    <!-- Колесо удачи -->
+    <div id="wheelPopup" class="popup">
+        <h2>🎡 Колесо удачи</h2>
+
+        <button id="spinWheel">
+            Крутить колесо
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
