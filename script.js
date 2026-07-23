@@ -190,3 +190,92 @@ function applyPromo(){
     }
 
 }
+// =======================
+// Чек и карточки
+// =======================
+
+function calculateCards() {
+
+    let cards = 0;
+
+    cart.forEach(item => {
+
+        const product = products.find(p => p.id === item.id);
+
+        if (!product) return;
+
+        cards += Math.floor((product.price * item.qty) / 50);
+
+    });
+
+    return cards;
+
+}
+
+function createReceipt() {
+
+    let receipt = "🧾 ЧЕК\n\n";
+
+    const orderNumber = Math.floor(Math.random() * 900000) + 100000;
+
+    receipt += "📦 Заказ №" + orderNumber + "\n\n";
+
+    cart.forEach(item => {
+
+        const product = products.find(p => p.id === item.id);
+
+        receipt +=
+        product.name +
+        " x" +
+        item.qty +
+        " = " +
+        (product.price * item.qty) +
+        " грн\n";
+
+    });
+
+    receipt += "\n💰 Итого: " + totalPrice() + " грн";
+
+    receipt += "\n🎴 Карточек: " + calculateCards();
+
+    alert(receipt);
+
+}
+async function placeOrder() {
+
+    const order = {
+        orderNumber: Math.floor(Math.random() * 900000) + 100000,
+        discount: wheelDiscount,
+        promoCode: promoName,
+        promoDiscount: promoDiscount,
+        cards: calculateCards(),
+        total: totalPrice(),
+        items: cart
+    };
+
+    try {
+
+        const response = await fetch("/api/order", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(order)
+        });
+
+        if (!response.ok) {
+            throw new Error("Ошибка отправки");
+        }
+
+        alert("✅ Заказ успешно оформлен!");
+
+        cart = [];
+        saveCart();
+        updateCart();
+
+    } catch (e) {
+
+        alert("❌ Не удалось отправить заказ.");
+
+    }
+}
