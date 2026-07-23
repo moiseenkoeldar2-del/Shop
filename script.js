@@ -66,3 +66,12 @@ function totalPrice(){
     return total;
 
 }
+function removeFromCart(id){
+
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+
+    updateCart();
+
+}
