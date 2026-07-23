@@ -94,3 +94,99 @@ cartItems.innerHTML += `
 
 </div>
 `;
+// =======================
+// Колесо удачи
+// =======================
+
+const wheelDiscounts = [
+10,
+20,
+30,
+40,
+50,
+60,
+70,
+90,
+95,
+100
+];
+
+let wheelDiscount =
+Number(localStorage.getItem("wheelDiscount")) || 0;
+
+function spinWheel(){
+
+if(localStorage.getItem("wheelPlayed")){
+
+alert(
+"Вы уже получили скидку: "
++ wheelDiscount + "%"
+);
+
+return;
+
+}
+
+const random =
+Math.floor(
+Math.random() * wheelDiscounts.length
+);
+
+wheelDiscount =
+wheelDiscounts[random];
+
+localStorage.setItem(
+"wheelDiscount",
+wheelDiscount
+);
+
+localStorage.setItem(
+"wheelPlayed",
+"true"
+);
+
+alert(
+"🎉 Вам выпала скидка "
++ wheelDiscount + "%"
+);
+
+}
+// =======================
+// Промокоды
+// =======================
+
+const promoCodes = {
+    "SALE10": 10,
+    "SALE20": 20,
+    "SALE50": 50,
+    "FREE100": 100
+};
+
+let promoDiscount = 0;
+let promoName = "";
+
+function applyPromo(){
+
+    const input = document.getElementById("promo");
+
+    if(!input) return;
+
+    const code = input.value.trim().toUpperCase();
+
+    if(promoCodes[code]){
+
+        promoDiscount = promoCodes[code];
+        promoName = code;
+
+        alert("✅ Промокод применён: -" + promoDiscount + "%");
+
+    }else{
+
+        promoDiscount = 0;
+        promoName = "";
+
+        alert("❌ Промокод не найден");
+
+    }
+
+}
